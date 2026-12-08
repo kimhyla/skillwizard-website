@@ -169,11 +169,16 @@
     body{font-size:17px;}
     section{padding:60px 20px;}
     p.lead-text{font-size:17.5px;}
-    .hero-content{padding:30px 22px 4px;}
-    .hero-logo{width:150px; margin-bottom:18px;}
-    .hero h1{font-size:38px; margin-bottom:14px;}
-    .hero .tagline{font-size:18px; margin-bottom:24px;}
-    .hero .btn{font-size:16.5px; padding:14px 28px;}
+    /* Mobile hero: slim top row (logo left, Join the Waitlist right), kids banner in full below it, then headline */
+    .hero{flex-direction:row; flex-wrap:wrap; align-items:center; align-content:flex-start;
+          min-height:0; padding:16px 20px 30px;}
+    .hero-content{display:contents;}
+    .hero-logo{order:1; width:138px; margin:0;}
+    .hero .btn{order:2; margin-left:auto; font-size:15px; padding:11px 18px;}
+    .hero-art-crop{order:3; flex:0 0 100%; width:100%; height:auto; min-height:0; margin-top:14px;
+          object-fit:contain; object-position:center; -webkit-mask-image:none; mask-image:none;}
+    .hero h1{order:4; flex:0 0 100%; font-size:38px; margin:20px 0 12px;}
+    .hero .tagline{order:5; flex:0 0 100%; font-size:18px; margin:0;}
     .pullquote{font-size:24px;}
     .portrait{width:96px; height:96px;}
     .portraits{gap:14px;} .portraits .row{gap:14px;}
