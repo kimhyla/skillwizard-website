@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillWizard Rooted — Hands-on monthly skill kits for ages 8–12</title>
+<meta name="description" content="Rooted is a program of hands-on monthly skill kits for children ages 8–12. Supercharge your child's confidence — where skills are abundant, confidence blooms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A5E; --navy-deep:#101C42; --cream:#FBF3DF; --gold:#C9962E; --gold-bright:#F5C542;
+    --sky:#7DB3E8; --ink:#22304f; --serif:'Playfair Display',Georgia,serif; --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans); font-size:20px; line-height:1.6; color:var(--ink); background:var(--cream); overflow-x:hidden;}
+  img{max-width:100%; display:block;}
+  h1,h2{font-family:var(--serif); color:var(--navy-deep); line-height:1.12; font-weight:700;}
+  .label{font-size:13px; font-weight:600; letter-spacing:.32em; text-transform:uppercase; color:var(--gold); margin-bottom:18px;}
+  section{padding:88px 24px;}
+  .wrap{max-width:1140px; margin:0 auto;}
+  .lead{max-width:640px;}
+  p.lead-text{font-size:20px; margin-top:18px;}
+  .btn{display:inline-block; background:linear-gradient(180deg,var(--gold-bright),#E9B23A); color:var(--navy-deep);
+       font-family:var(--sans); font-weight:600; font-size:18px; padding:16px 34px; border:none; border-radius:999px;
+       cursor:pointer; text-decoration:none; box-shadow:0 6px 18px rgba(16,28,66,.25); transition:transform .15s ease, box-shadow .15s ease;}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 22px rgba(16,28,66,.28);}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:center; overflow:hidden; background:#A9CBF0;}
+  .hero-art-full{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;}
+  .hero-art-crop{display:none;}
+  .hero-content{position:relative; z-index:2; max-width:600px; padding:48px 24px 48px 6vw;}
+  .hero-logo{width:210px; height:auto; margin-bottom:26px;}
+  .hero h1{font-size:60px; margin-bottom:20px;}
+  .hero .tagline{font-size:22px; font-weight:500; color:var(--navy); margin-bottom:32px; max-width:30ch;}
+
+  /* ---------- generic section tones ---------- */
+  .tone-cream{background:
+      radial-gradient(circle at 12% 20%, rgba(125,179,232,.16) 0 2px, transparent 3px),
+      radial-gradient(circle at 84% 64%, rgba(201,150,46,.14) 0 2px, transparent 3px),
+      radial-gradient(circle at 62% 12%, rgba(125,179,232,.12) 0 1.5px, transparent 2.5px),
+      var(--cream);
+    background-size:340px 340px, 420px 420px, 260px 260px, auto;}
+  .tone-navy{background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(245,197,66,.13), transparent 70%),
+      radial-gradient(circle at 18% 30%, rgba(245,197,66,.20) 0 2px, transparent 3px),
+      radial-gradient(circle at 78% 58%, rgba(245,197,66,.16) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 40% 82%, rgba(125,179,232,.22) 0 2px, transparent 3px),
+      linear-gradient(180deg,var(--navy),var(--navy-deep));
+    background-size:auto, 380px 380px, 300px 300px, 460px 460px, auto;
+    color:#EDEFF7;}
+  .tone-navy h2{color:#fff;}
+  .tone-navy .lead-text{color:#D8DDF2;}
+
+  /* ---------- What is / Why ---------- */
+  .split{display:grid; grid-template-columns:1.5fr .9fr; gap:56px; align-items:center;}
+  .portraits{display:flex; flex-direction:column; gap:22px; align-items:center;}
+  .portraits .row{display:flex; gap:22px;}
+  .portrait{width:128px; height:128px; border-radius:50%; object-fit:cover; border:3px solid var(--gold);
+            box-shadow:0 0 0 5px rgba(201,150,46,.18), 0 10px 24px rgba(16,28,66,.22);}
+  .pullquote{font-family:var(--serif); font-style:italic; font-size:30px; line-height:1.3; color:var(--navy);
+             border-left:4px solid var(--gold); padding-left:22px; margin-top:36px; max-width:560px;}
+  .pullquote small{display:block; font-family:var(--sans); font-style:normal; font-size:14px; letter-spacing:.14em;
+                   text-transform:uppercase; color:var(--gold); margin-top:12px;}
+  .smallprint{font-size:14.5px; line-height:1.65; color:#5A6580; margin-top:26px; max-width:600px;}
+
+  /* ---------- SPAR ---------- */
+  .spar-steps{position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:36px; margin-top:54px;}
+  .spar-steps::before{content:""; position:absolute; left:12%; right:12%; top:44px; height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),var(--gold),transparent);}
+  .spar-step{text-align:center; padding:0 6px;}
+  .spar-letter{font-family:var(--serif); font-weight:800; font-size:88px; line-height:1; color:var(--gold-bright);
+               text-shadow:0 4px 22px rgba(245,197,66,.35); position:relative;}
+  .spar-word{font-weight:600; letter-spacing:.22em; text-transform:uppercase; font-size:17px; color:#fff; margin:16px 0 10px;}
+  .spar-step p{font-size:16.5px; line-height:1.55; color:#C9D2EE;}
+
+  /* ---------- Domains ---------- */
+  .cards{display:grid; grid-template-columns:repeat(6,1fr); gap:26px; margin-top:54px;}
+  .card{grid-column:span 2; background:var(--cream); border-radius:18px; overflow:hidden; color:var(--ink);
+        box-shadow:0 14px 34px rgba(6,10,30,.35); display:flex; flex-direction:column;}
+  .card:nth-child(4){grid-column:2 / span 2;}
+  .card-head{position:relative; height:150px;}
+  .card-head img{width:100%; height:100%; object-fit:cover;}
+  .medallion{position:absolute; left:50%; bottom:-32px; transform:translateX(-50%); width:68px; height:68px; border-radius:50%;
+             background:radial-gradient(circle at 32% 30%, #FFE9A8, var(--gold-bright) 45%, var(--gold) 100%);
+             border:2px solid #FFF3D6; display:flex; align-items:center; justify-content:center;
+             box-shadow:0 8px 18px rgba(16,28,66,.35);}
+  .medallion svg{width:32px; height:32px; stroke:var(--navy-deep); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+  .card-body{padding:48px 24px 28px; text-align:center; flex:1;}
+  .card-body h3{font-family:var(--serif); font-size:23px; color:var(--navy-deep); margin-bottom:10px;}
+  .card-body p{font-size:16.5px; line-height:1.55; color:#45506E;}
+
+  /* ---------- Program ---------- */
+  .board{background:linear-gradient(180deg,var(--navy),var(--navy-deep)); border:3px solid var(--gold); border-radius:20px;
+         box-shadow:inset 0 0 0 6px rgba(245,197,66,.15), 0 18px 40px rgba(16,28,66,.25); padding:40px 30px; margin-top:50px;}
+  .board-title{text-align:center; font-family:var(--serif); color:var(--gold-bright); font-size:24px; margin-bottom:28px;}
+  .medals{display:grid; grid-template-columns:repeat(5,1fr); gap:20px; max-width:640px; margin:0 auto;}
+  .medal{aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center;
+         font-family:var(--serif); font-weight:800; font-size:30px; color:var(--navy-deep);
+         background:radial-gradient(circle at 32% 28%, #FFEDA6, var(--gold-bright) 48%, var(--gold) 105%);
+         border:2px solid #FFEFC4; box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 -4px 8px rgba(146,102,20,.45);}
+  .features{display:grid; grid-template-columns:repeat(3,1fr); gap:34px; margin-top:52px;}
+  .feature h3{font-family:var(--serif); font-size:23px; color:var(--navy-deep); margin-bottom:10px;}
+  .feature p{font-size:17px; color:#45506E;}
+
+  /* ---------- Pricing ---------- */
+  .price-card{position:relative; max-width:580px; margin:54px auto 0; background:var(--cream); color:var(--ink);
+              border-radius:22px; padding:46px 44px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.45);}
+  .price-glow{position:absolute; inset:-70px -40px; background:radial-gradient(ellipse 55% 55% at 50% 50%, rgba(245,197,66,.35), transparent 70%); z-index:0;}
+  .price-card > *{position:relative; z-index:1;}
+  .price-name{font-weight:600; letter-spacing:.2em; text-transform:uppercase; font-size:14px; color:var(--gold);}
+  .price{font-family:var(--serif); font-weight:800; font-size:58px; color:var(--navy-deep); margin:14px 0 4px;}
+  .price-sub{font-size:16px; color:#5A6580; margin-bottom:26px;}
+  .price-list{list-style:none; text-align:left; max-width:340px; margin:0 auto 28px;}
+  .price-list li{padding:9px 0 9px 30px; position:relative; font-size:17.5px; border-bottom:1px solid #EADFC2;}
+  .price-list li:last-child{border-bottom:none;}
+  .price-list li::before{content:""; position:absolute; left:2px; top:15px; width:9px; height:9px; border-radius:50%;
+                         background:radial-gradient(circle at 35% 30%, #FFE9A8, var(--gold));}
+  .price-app{font-size:16.5px; color:var(--navy); font-weight:500; margin-bottom:28px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:780px; margin:46px auto 0;}
+  details{background:#fff; border:1px solid #EADFC2; border-radius:14px; margin-bottom:14px; overflow:hidden;}
+  summary{cursor:pointer; list-style:none; font-family:var(--serif); font-weight:700; font-size:20px; color:var(--navy-deep);
+          padding:20px 52px 20px 24px; position:relative;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+"; position:absolute; right:20px; top:50%; transform:translateY(-50%);
+                 font-family:var(--sans); font-weight:600; font-size:26px; color:var(--gold);}
+  details[open ] summary::after{content:"–";}
+  details p{padding:0 24px 22px; font-size:17px; color:#45506E;}
+
+  /* ---------- Waitlist ---------- */
+  .waitlist-inner{max-width:640px; margin:0 auto; text-align:center;}
+  .waitlist-inner .label{color:var(--gold-bright);}
+  .wait-form{display:flex; gap:12px; margin-top:36px;}
+  .wait-form input{flex:1; min-width:0; font-family:var(--sans); font-size:17px; padding:15px 20px; border-radius:999px;
+                   border:2px solid rgba(245,197,66,.5); background:rgba(255,255,255,.08); color:#fff;}
+  .wait-form input::placeholder{color:#AEB9DC;}
+  .thanks{display:none; margin-top:36px; font-family:var(--serif); font-size:24px; color:var(--gold-bright); line-height:1.4;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-deep); color:#C9D2EE; text-align:center; padding:44px 24px 38px; font-size:15.5px;}
+  footer .foot-name{font-family:var(--serif); font-size:24px; color:#fff; margin-bottom:8px;}
+  footer a{color:var(--gold-bright); text-decoration:none;}
+  footer .foot-line{margin-top:10px; color:#8E9AC4;}
+
+  /* ---------- Tablet ---------- */
+  @media (max-width:1023px){
+    .hero{flex-direction:column; align-items:stretch; background:linear-gradient(180deg,#8FC0EF 0%,#C9DFF8 55%,#EAF2FB 100%);}
+    .hero-art-full{display:none;}
+    .hero-content{max-width:640px; padding:40px 32px 8px;}
+    .hero-logo{width:170px;}
+    .hero h1{font-size:46px;}
+    .hero-art-crop{display:block; flex:1 1 auto; min-height:0; width:100%; object-fit:cover; object-position:center 30%;
+      -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 52px); mask-image:linear-gradient(180deg,transparent 0,#000 52px);}
+    .split{grid-template-columns:1fr; gap:40px;}
+    .portraits{flex-direction:row; justify-content:center;}
+    .cards{grid-template-columns:repeat(2,1fr);}
+    .card{grid-column:auto;} .card:nth-child(4){grid-column:auto;}
+    .card:nth-child(5){grid-column:1 / -1; max-width:420px; margin:0 auto; width:100%;}
+    .features{grid-template-columns:1fr; gap:26px;}
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width:640px){
+    body{font-size:17px;}
+    section{padding:60px 20px;}
+    p.lead-text{font-size:17.5px;}
+    .hero-content{padding:30px 22px 4px;}
+    .hero-logo{width:150px; margin-bottom:18px;}
+    .hero h1{font-size:38px; margin-bottom:14px;}
+    .hero .tagline{font-size:18px; margin-bottom:24px;}
+    .hero .btn{font-size:16.5px; padding:14px 28px;}
+    .pullquote{font-size:24px;}
+    .portrait{width:96px; height:96px;}
+    .portraits{gap:14px;} .portraits .row{gap:14px;}
+    .spar-steps{grid-template-columns:1fr 1fr; gap:34px 18px;}
+    .spar-steps::before{display:none;}
+    .spar-letter{font-size:62px;}
+    .spar-step p{font-size:15px;}
+    .cards{grid-template-columns:1fr;}
+    .card:nth-child(5){max-width:none;}
+    .medals{gap:12px;}
+    .medal{font-size:22px;}
+    .board{padding:30px 18px;}
+    .price-card{padding:36px 24px;}
+    .price{font-size:46px;}
+    .wait-form{flex-direction:column;}
+    .wait-form .btn{width:100%;}
+    summary{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <img class="hero-art-full" src="assets/hero-main.jpg" alt="Three children — a builder, a chef, and a magician — smiling">
+  <div class="hero-content">
+    <img class="hero-logo" src="assets/logo-clean.png" alt="SkillWizard">
+    <h1>Supercharge your child&rsquo;s confidence</h1>
+    <p class="tagline">Where skills are abundant, confidence blooms.</p>
+    <a class="btn" href="#waitlist">Join the Waitlist</a>
+  </div>
+  <img class="hero-art-crop" id="heroCrop" src="assets/hero-tablet.jpg" alt="" aria-hidden="true">
+</header>
+
+<!-- WHAT IS SKILLWIZARD -->
+<section class="tone-cream" id="what">
+  <div class="wrap split">
+    <div>
+      <p class="label">What is SkillWizard?</p>
+      <h2 style="font-size:44px;">Real skills, made by small hands.</h2>
+      <p class="lead-text">Rooted is a program of hands-on monthly kits for children ages 8–12. Each box arrives with everything needed to build, cook, design, perform or give — real projects with real results, not busywork.</p>
+      <p class="lead-text">Month by month, kids collect proof of what they can do. That proof becomes the way they see themselves.</p>
+      <blockquote class="pullquote">&ldquo;I&rsquo;m the kind of kid who makes good things happen.&rdquo;
+        <small>The belief every kit is built to grow</small>
+      </blockquote>
+    </div>
+    <div class="portraits">
+      <div class="row">
+        <img class="portrait" src="assets/portrait-builder.jpg" alt="A young builder with his toolbox">
+        <img class="portrait" src="assets/portrait-chef.jpg" alt="A young chef">
+      </div>
+      <img class="portrait" src="assets/portrait-magician.jpg" alt="A young magician performing card tricks">
+    </div>
+  </div>
+</section>
+
+<!-- SPAR -->
+<section class="tone-navy" id="spar">
+  <div class="wrap">
+    <p class="label">The SPAR Method</p>
+    <h2 style="font-size:44px;">Four steps behind every project.</h2>
+    <p class="lead-text" style="max-width:640px;">A simple rhythm children learn to use on their own — at the kitchen table, at school, and well beyond the box.</p>
+    <div class="spar-steps">
+      <div class="spar-step"><div class="spar-letter">S</div><div class="spar-word">Stop</div>
+        <p>Pause, read the challenge, and notice what the project is really asking.</p></div>
+      <div class="spar-step"><div class="spar-letter">P</div><div class="spar-word">Plan</div>
+        <p>Gather materials, sketch the steps, and decide where to begin.</p></div>
+      <div class="spar-step"><div class="spar-letter">A</div><div class="spar-word">Act</div>
+        <p>Get hands busy — build, mix, rehearse, and adjust when things wobble.</p></div>
+      <div class="spar-step"><div class="spar-letter">R</div><div class="spar-word">Reflect</div>
+        <p>Look back at what worked, what was hard, and what you&rsquo;d try next time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT WORKS -->
+<section class="tone-cream" id="why">
+  <div class="wrap split">
+    <div>
+      <p class="label">Why it works</p>
+      <h2 style="font-size:44px;">Competence-Rooted Identity.</h2>
+      <p class="lead-text">Children don&rsquo;t build lasting confidence from praise alone. They build it from real accomplishments — things they made, finished, and can point to.</p>
+      <p class="lead-text">Competence-Rooted Identity (CRI) is the idea at the heart of Rooted: when a child repeatedly does hard, real things, &ldquo;I did it&rdquo; becomes &ldquo;I&rsquo;m someone who can.&rdquo; Every kit is designed to create that moment — and to help kids name it.</p>
+      <p class="smallprint">Grounded in developmental research, including Erikson&rsquo;s stage of industry vs. inferiority, Bandura&rsquo;s work on self-efficacy, Harter&rsquo;s research on self-perception in children, and Dweck&rsquo;s studies of growth mindset.</p>
+    </div>
+    <div class="portraits">
+      <div class="row">
+        <img class="portrait" src="assets/portrait-chef.jpg" alt="A young chef">
+        <img class="portrait" src="assets/portrait-magician.jpg" alt="A young magician performing card tricks">
+      </div>
+      <img class="portrait" src="assets/portrait-builder.jpg" alt="A young builder with his toolbox">
+    </div>
+  </div>
+</section>
+
+<!-- FIVE DOMAINS -->
+<section class="tone-navy" id="domains">
+  <div class="wrap">
+    <p class="label">Five domains</p>
+    <h2 style="font-size:44px;">A well-rounded kind of capable.</h2>
+    <p class="lead-text" style="max-width:640px;">Kits rotate across five areas of competence, so every child finds strengths — and stretches into new ones.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-head"><img src="assets/card-build.jpg" alt="A wooden toolbox full of real tools">
+          <div class="medallion"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.6 4.6 0 0 0-6.1 6.1L3 18l3 3 5.6-5.6a4.6 4.6 0 0 0 6.1-6.1L14 13l-3-3 3.7-3.7z"/></svg></div></div>
+        <div class="card-body"><h3>Build &amp; make</h3><p>Woodworking, tools, and sturdy things that actually work.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/card-design.jpg" alt="A young builder thinking through an idea">
+          <div class="medallion"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></div></div>
+        <div class="card-body"><h3>Design &amp; invent</h3><p>Sketch an idea, prototype it, and improve it.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/card-perform.jpg" alt="A young magician performing with playing cards">
+          <div class="medallion"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/></svg></div></div>
+        <div class="card-body"><h3>Plan &amp; perform</h3><p>Rehearse a trick, a recipe, or a show — then deliver it.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/card-produce.jpg" alt="A finished roast dinner, ready to serve">
+          <div class="medallion"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M15.2 8.6c-.6-1.1-1.8-1.7-3.2-1.7-1.8 0-3.2 1-3.2 2.3 0 3.2 6.4 1.7 6.4 4.6 0 1.3-1.4 2.3-3.2 2.3-1.4 0-2.6-.6-3.2-1.7"/></svg></div></div>
+        <div class="card-body"><h3>Produce &amp; earn</h3><p>Make something people value and learn what it&rsquo;s worth.</p></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><img src="assets/card-connect.jpg" alt="A young chef proudly offering a meal she made">
+          <div class="medallion"><svg viewBox="0 0 24 24"><path d="M12 20.3C6.9 16.4 3.2 13.2 3.2 9.5 3.2 6.9 5.2 5 7.6 5c1.7 0 3.4.9 4.4 2.4A5.4 5.4 0 0 1 16.4 5c2.4 0 4.4 1.9 4.4 4.5 0 3.7-3.7 6.9-8.8 10.8z"/></svg></div></div>
+        <div class="card-body"><h3>Connect &amp; give</h3><p>Projects made for family, friends, and neighbors.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROGRAM -->
+<section class="tone-cream" id="program">
+  <div class="wrap">
+    <p class="label">The program</p>
+    <h2 style="font-size:44px;">Everything arrives at your door.</h2>
+    <p class="lead-text" style="max-width:640px;">Rooted runs for ten months — long enough for new skills to become part of who your child is.</p>
+    <div class="board">
+      <p class="board-title">The Rooted Display Board</p>
+      <div class="medals">
+        <div class="medal">1</div><div class="medal">2</div><div class="medal">3</div><div class="medal">4</div><div class="medal">5</div>
+        <div class="medal">6</div><div class="medal">7</div><div class="medal">8</div><div class="medal">9</div><div class="medal">10</div>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature"><h3>10 monthly kits + a parent starter kit</h3>
+        <p>A new hands-on project arrives each month, with a starter kit that shows parents how to coach — not take over.</p></div>
+      <div class="feature"><h3>Achievement medallions</h3>
+        <p>A keepsake medallion for every completed kit: a physical record of what your child has mastered.</p></div>
+      <div class="feature"><h3>The parent app</h3>
+        <p>Optional guidance, conversation prompts, and progress tracking to help you reinforce each win at home.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="tone-navy" id="pricing">
+  <div class="wrap" style="text-align:center;">
+    <p class="label">Pricing</p>
+    <h2 style="font-size:44px;">One program. One simple price.</h2>
+    <div style="position:relative; max-width:580px; margin:0 auto;">
+      <div class="price-glow"></div>
+      <div class="price-card" style="margin-top:54px;">
+        <p class="price-name">The full Rooted program</p>
+        <p class="price">$499</p>
+        <p class="price-sub">one-time</p>
+        <ul class="price-list">
+          <li>10 monthly hands-on skill kits</li>
+          <li>Parent starter kit</li>
+          <li>Achievement medallion for every kit</li>
+          <li>Free US shipping</li>
+        </ul>
+        <p class="price-app">Optional parent app: $8.95/month</p>
+        <a class="btn" href="#waitlist">Join the Waitlist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="tone-cream" id="faq">
+  <div class="wrap">
+    <div style="text-align:center;">
+      <p class="label">FAQ</p>
+      <h2 style="font-size:44px;">Questions parents ask.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>How do we enroll?</summary>
+        <p>Rooted is opening in limited cohorts. Join the waitlist with your email and we&rsquo;ll let you know as soon as enrollment opens — waitlist families get first access.</p>
+      </details>
+      <details>
+        <summary>What ages is Rooted designed for?</summary>
+        <p>Children ages 8–12. Projects are built to be genuinely challenging for this range, with ways to scale up or down so younger and older kids both feel stretched.</p>
+      </details>
+      <details>
+        <summary>What&rsquo;s included?</summary>
+        <p>Ten monthly hands-on kits, a parent starter kit, an achievement medallion for each completed kit, and free US shipping. The parent app is an optional add-on.</p>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <p>The full program is $499, one-time. The optional parent app is $8.95/month. Shipping within the US is free.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="tone-navy" id="waitlist">
+  <div class="wrap waitlist-inner">
+    <p class="label">Join the waitlist</p>
+    <h2 style="font-size:44px;">Be first when Rooted opens.</h2>
+    <p class="lead-text" style="margin-left:auto; margin-right:auto;">Leave your email and we&rsquo;ll send enrollment details the moment the next cohort opens.</p>
+    <form class="wait-form" id="waitForm" novalidate>
+      <input type="email" id="waitEmail" placeholder="Your email address" aria-label="Email address" required>
+      <button class="btn" type="submit">Join the Waitlist</button>
+    </form>
+    <p class="thanks" id="waitThanks">Thank you — you&rsquo;re on the list!<br>We&rsquo;ll email you as soon as enrollment opens.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="foot-name">SkillWizard</p>
+  <p><a href="mailto:info@skillwizardbox.com">info@skillwizardbox.com</a></p>
+  <p class="foot-line">Founded by Dr. Kimberly Smith, child psychologist</p>
+</footer>
+
+<script>
+  // Swap in the tighter kids crop on small phones
+  (function(){
+    var crop = document.getElementById('heroCrop');
+    function pick(){
+      crop.src = window.innerWidth <= 640 ? 'assets/hero-mobile.jpg' : 'assets/hero-tablet.jpg';
+    }
+    pick();
+    window.addEventListener('resize', pick);
+  })();
+
+  // Waitlist: front-end only — show a thank-you, store nothing
+  document.getElementById('waitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('waitEmail');
+    if (!email.value || email.value.indexOf('@') < 0) { email.focus(); return; }
+    this.style.display = 'none';
+    document.getElementById('waitThanks').style.display = 'block';
+  });
+</script>
+</body>
+</html>
