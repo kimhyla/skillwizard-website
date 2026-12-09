@@ -169,16 +169,20 @@
     body{font-size:17px;}
     section{padding:60px 20px;}
     p.lead-text{font-size:17.5px;}
-    /* Mobile hero: slim top row (logo left, Join the Waitlist right), kids banner in full below it, then headline */
-    .hero{flex-direction:row; flex-wrap:wrap; align-items:center; align-content:flex-start;
-          min-height:0; padding:16px 20px 30px;}
+    /* Mobile hero: the kids banner IS the background — full-bleed edge to edge, logo and Join the
+       Waitlist pinned on top of it, headline in the same cream field the banner melts into */
+    .hero{flex-direction:row; flex-wrap:wrap; align-items:flex-start; align-content:flex-start;
+          min-height:0; padding:0 0 28px;
+          background:linear-gradient(180deg,#EFE0C6 0%,#F7ECD4 55%,#FBF3DF 100%);}
     .hero-content{display:contents;}
-    .hero-logo{order:1; width:138px; margin:0;}
-    .hero .btn{order:2; margin-left:auto; font-size:15px; padding:11px 18px;}
-    .hero-art-crop{order:3; flex:0 0 100%; width:100%; height:auto; min-height:0; margin-top:14px;
-          object-fit:contain; object-position:center; -webkit-mask-image:none; mask-image:none;}
-    .hero h1{order:4; flex:0 0 100%; font-size:38px; margin:20px 0 12px;}
-    .hero .tagline{order:5; flex:0 0 100%; font-size:18px; margin:0;}
+    .hero-art-crop{order:1; flex:0 0 100%; width:100%; height:auto; min-height:0; margin:0;
+          object-fit:contain; object-position:center;
+          -webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 99%);
+          mask-image:linear-gradient(180deg,#000 84%,transparent 99%);}
+    .hero-logo{position:absolute; top:10px; left:14px; z-index:3; width:104px; margin:0;}
+    .hero .btn{position:absolute; top:18px; right:14px; z-index:3; margin:0; font-size:15px; padding:11px 18px;}
+    .hero h1{order:2; flex:0 0 100%; font-size:38px; margin:2px 0 12px; padding:0 20px;}
+    .hero .tagline{order:3; flex:0 0 100%; font-size:18px; margin:0; padding:0 20px;}
     .pullquote{font-size:24px;}
     .portrait{width:96px; height:96px;}
     .portraits{gap:14px;} .portraits .row{gap:14px;}
