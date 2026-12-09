@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkillWizard Rooted — Hands-on monthly skill kits for ages 8–12</title>
-<meta name="description" content="Rooted is a program of hands-on monthly skill kits for children ages 8–12. Supercharge your child's confidence — where skills are abundant, confidence blooms.">
+<meta name="description" content="Rooted is a program of hands-on monthly skill kits for children ages 8–12. Supercharge your child's confidence — where competence exists, confidence blooms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -188,10 +188,12 @@
     .hero-content{display:contents;}
     .hero-art-crop{order:1; flex:0 0 100%; width:100%; height:auto; min-height:0; margin:0;
           -webkit-mask-image:none; mask-image:none;}
-    .hero-logo{position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:3; width:104px; margin:0;}
-    .hero .btn{order:2; flex:0 0 auto; position:relative; z-index:3; margin:-38px auto 0; font-size:15px; padding:11px 18px;}
-    .hero h1{order:3; flex:0 0 100%; font-size:38px; margin:16px 0 12px; padding:0 20px; text-align:center;}
-    .hero .tagline{order:4; flex:0 0 100%; font-size:18px; margin:0 auto; padding:0 20px; text-align:center;}
+    .hero{flex-direction:column; align-items:center;}
+    .hero-art-crop{flex:0 0 auto;}
+    .hero-logo{position:static; transform:none; order:2; flex:0 0 auto; width:118px; margin:20px 0 0;}
+    .hero .btn{order:3; flex:0 0 auto; margin:16px 0 0; font-size:15px; padding:11px 18px;}
+    .hero h1{order:4; flex:0 0 auto; width:100%; font-size:38px; margin:22px 0 12px; padding:0 20px; text-align:center;}
+    .hero .tagline{order:5; flex:0 0 auto; font-size:18px; margin:0; padding:0 20px; text-align:center;}
     .pullquote{font-size:24px;}
     .portrait{width:96px; height:96px;}
     .icon-medal{width:96px; height:96px;}
@@ -223,7 +225,7 @@
   <div class="hero-content">
     <img class="hero-logo" src="assets/logo-clean.png" alt="SkillWizard">
     <h1>Supercharge your child&rsquo;s confidence</h1>
-    <p class="tagline">Where skills are abundant, confidence blooms.</p>
+    <p class="tagline">Where competence exists, confidence blooms.</p>
     <a class="btn" href="#waitlist">Join the Waitlist</a>
   </div>
   <img class="hero-art-crop" id="heroCrop" src="assets/hero-tablet.jpg" alt="" aria-hidden="true">
@@ -231,8 +233,7 @@
 
 <!-- KEY LINE BAND -->
 <div class="keyband">
-  <p class="keyband-quote">&ldquo;I&rsquo;m the kind of kid who makes good things happen.&rdquo;</p>
-  <p class="keyband-sub">The belief every kit is built to grow</p>
+  <p class="keyband-quote">&ldquo;I&rsquo;m the kind of kid who can do great stuff.&rdquo;</p>
 </div>
 
 <!-- WHAT IS SKILLWIZARD -->
@@ -439,7 +440,7 @@
   (function(){
     var crop = document.getElementById('heroCrop');
     function pick(){
-      crop.src = window.innerWidth <= 640 ? 'assets/hero-mobile-fade.jpg' : 'assets/hero-tablet.jpg';
+      crop.src = window.innerWidth <= 640 ? 'assets/hero-mobile-fade2.jpg' : 'assets/hero-tablet.jpg';
     }
     pick();
     window.addEventListener('resize', pick);
