@@ -176,9 +176,7 @@
           background:linear-gradient(180deg,#EFE0C6 0%,#F7ECD4 55%,#FBF3DF 100%);}
     .hero-content{display:contents;}
     .hero-art-crop{order:1; flex:0 0 100%; width:100%; height:auto; min-height:0; margin:0;
-          object-fit:contain; object-position:center;
-          -webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 99%);
-          mask-image:linear-gradient(180deg,#000 84%,transparent 99%);}
+          -webkit-mask-image:none; mask-image:none;}
     .hero-logo{position:absolute; top:10px; left:14px; z-index:3; width:104px; margin:0;}
     .hero .btn{position:absolute; top:18px; right:14px; z-index:3; margin:0; font-size:15px; padding:11px 18px;}
     .hero h1{order:2; flex:0 0 100%; font-size:38px; margin:2px 0 12px; padding:0 20px;}
@@ -415,7 +413,7 @@
   (function(){
     var crop = document.getElementById('heroCrop');
     function pick(){
-      crop.src = window.innerWidth <= 640 ? 'assets/hero-mobile.jpg' : 'assets/hero-tablet.jpg';
+      crop.src = window.innerWidth <= 640 ? 'assets/hero-mobile-fade.jpg' : 'assets/hero-tablet.jpg';
     }
     pick();
     window.addEventListener('resize', pick);
