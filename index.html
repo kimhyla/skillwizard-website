@@ -194,10 +194,11 @@
     .hero{flex-direction:column; align-items:center;}
     .hero-art-crop{flex:0 0 auto;}
     .hero-logo{display:none;}
-    .logoband{display:flex; order:2; flex:0 0 auto; width:100%; align-items:center; justify-content:center;
+    .logoband{display:flex; order:2; flex:0 0 auto; width:100%; height:56px; padding:0; position:relative; z-index:2;
+      align-items:center; justify-content:center;
       background:var(--navy-deep); border-top:2px solid var(--gold); border-bottom:2px solid var(--gold);
-      box-shadow:inset 0 0 0 5px var(--navy-deep), inset 0 0 0 6px rgba(201,150,46,.6); padding:16px 0;}
-    .logoband img{width:104px; display:block;}
+      box-shadow:inset 0 0 0 5px var(--navy-deep), inset 0 0 0 6px rgba(201,150,46,.6);}
+    .logoband img{width:104px; display:block; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3;}
     .bandfade{display:block; order:3; flex:0 0 auto; width:100%; height:36px;
       background:linear-gradient(180deg, var(--navy-deep), var(--cream));}
     .hero .btn{order:4; flex:0 0 auto; margin:8px 0 0; font-size:15px; padding:11px 18px;}
