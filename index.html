@@ -61,6 +61,9 @@
   .portraits .row{display:flex; gap:22px;}
   .portrait{width:128px; height:128px; border-radius:50%; object-fit:cover; border:3px solid var(--gold);
             box-shadow:0 0 0 5px rgba(201,150,46,.18), 0 10px 24px rgba(16,28,66,.22);}
+  .tagline em{font-family:var(--serif); font-style:italic; font-size:1.07em;}
+  .logoband{display:none;}
+  .bandfade{display:none;}
   .keyband{background:var(--navy-deep); border-top:2px solid var(--gold); border-bottom:2px solid var(--gold);
     box-shadow:inset 0 0 0 5px var(--navy-deep), inset 0 0 0 6px rgba(201,150,46,.6);
     text-align:center; padding:30px 24px;}
@@ -190,10 +193,16 @@
           -webkit-mask-image:none; mask-image:none;}
     .hero{flex-direction:column; align-items:center;}
     .hero-art-crop{flex:0 0 auto;}
-    .hero-logo{position:relative; z-index:3; transform:none; order:2; flex:0 0 auto; width:22vw; margin:-17vw 0 0;}
-    .hero .btn{order:3; flex:0 0 auto; margin:18px 0 0; font-size:15px; padding:11px 18px;}
-    .hero h1{order:4; flex:0 0 auto; width:100%; font-size:38px; margin:20px 0 12px; padding:0 20px; text-align:center;}
-    .hero .tagline{order:5; flex:0 0 auto; font-size:18px; margin:0; padding:0 20px; text-align:center;}
+    .hero-logo{display:none;}
+    .logoband{display:flex; order:2; flex:0 0 auto; width:100%; align-items:center; justify-content:center;
+      background:var(--navy-deep); border-top:2px solid var(--gold); border-bottom:2px solid var(--gold);
+      box-shadow:inset 0 0 0 5px var(--navy-deep), inset 0 0 0 6px rgba(201,150,46,.6); padding:16px 0;}
+    .logoband img{width:104px; display:block;}
+    .bandfade{display:block; order:3; flex:0 0 auto; width:100%; height:36px;
+      background:linear-gradient(180deg, var(--navy-deep), var(--cream));}
+    .hero .btn{order:4; flex:0 0 auto; margin:8px 0 0; font-size:15px; padding:11px 18px;}
+    .hero h1{order:5; flex:0 0 auto; width:100%; font-size:38px; margin:20px 0 12px; padding:0 20px; text-align:center;}
+    .hero .tagline{order:6; flex:0 0 auto; font-size:18px; margin:0; padding:0 20px; text-align:center;}
     .pullquote{font-size:24px;}
     .portrait{width:96px; height:96px;}
     .icon-medal{width:96px; height:96px;}
@@ -225,10 +234,12 @@
   <div class="hero-content">
     <img class="hero-logo" src="assets/logo-clean.png" alt="SkillWizard">
     <h1>Supercharge your child&rsquo;s confidence</h1>
-    <p class="tagline">Where competence grows, confidence blooms.</p>
+    <p class="tagline">Where <em>competence</em> grows, <em>confidence</em> blooms.</p>
     <a class="btn" href="#waitlist">Join the Waitlist</a>
   </div>
   <img class="hero-art-crop" id="heroCrop" src="assets/hero-tablet.jpg" alt="" aria-hidden="true">
+  <div class="logoband"><img src="assets/logo-clean.png" alt="SkillWizard"></div>
+  <div class="bandfade" aria-hidden="true"></div>
 </header>
 
 <!-- KEY LINE BAND -->
@@ -440,7 +451,7 @@
   (function(){
     var crop = document.getElementById('heroCrop');
     function pick(){
-      crop.src = window.innerWidth <= 640 ? 'assets/hero-mobile-fade2.jpg' : 'assets/hero-tablet.jpg';
+      crop.src = window.innerWidth <= 640 ? 'assets/hero-mobile-top.jpg' : 'assets/hero-tablet.jpg';
     }
     pick();
     window.addEventListener('resize', pick);
