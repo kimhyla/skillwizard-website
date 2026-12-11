@@ -288,14 +288,17 @@ track.addEventListener("pointerdown", function (e) {
   var b = null;
   blocks.forEach(function (x) { if (x.id === id) b = x; });
   if (!b) return;
-  selectBlock(id);
   var rect = el.getBoundingClientRect();
   var off = e.clientX - rect.left;
+  var zone = Math.max(12, Math.min(22, rect.width * 0.35));
   var mode = "move";
-  if (off <= 14) mode = "left";
-  else if (off >= rect.width - 14) mode = "right";
-  blockDrag = { block: b, mode: mode, dx: timeFromClientX(e.clientX) - b.start };
-  el.setPointerCapture(e.pointerId);
+  if (off <= zone) mode = "left";
+  else if (off >= rect.width - zone) mode = "right";
+  var dx = timeFromClientX(e.clientX) - b.start;
+  selectBlock(id);
+  var live = track.querySelector('.block[data-id="' + id + '"]');
+  blockDrag = { block: b, mode: mode, el: live, dx: dx };
+  if (live && live.setPointerCapture) { try { live.setPointerCapture(e.pointerId); } catch (err) {} }
   e.preventDefault();
 });
 track.addEventListener("pointermove", function (e) {
@@ -305,10 +308,13 @@ track.addEventListener("pointermove", function (e) {
   else if (blockDrag.mode === "left") { b.start = snap(Math.min(t, b.end - 1)); }
   else { b.end = snap(Math.max(t, b.start + 1)); }
   clampBlock(b);
-  renderBlocks();
+  if (blockDrag.el) {
+    blockDrag.el.style.left = (b.start / DURATION * 100) + "%";
+    blockDrag.el.style.width = ((b.end - b.start) / DURATION * 100) + "%";
+  }
   statusEl.textContent = drawingById(b.drawing).name + ": " + fmt1(b.start) + " to " + fmt1(b.end);
 });
-function endBlockDrag() { if (blockDrag) { blockDrag = null; renderCues(); } }
+function endBlockDrag() { if (blockDrag) { blockDrag = null; renderAll(); } }
 track.addEventListener("pointerup", endBlockDrag);
 track.addEventListener("pointercancel", endBlockDrag);
 
