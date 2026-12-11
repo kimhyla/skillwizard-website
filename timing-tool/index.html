@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meditation Timing Tool</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f1ea; color: #1B2A5E; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 19px; margin: 4px 0 10px; }
+  .videowrap { position: relative; background: #000; border-radius: 10px; overflow: hidden; }
+  video { display: block; width: 100%; }
+  #overlay { position: absolute; left: 12px; top: 12px; width: 92px; height: 92px; background: #fff; border: 2px solid #1B2A5E; border-radius: 8px; display: none; padding: 6px; }
+  #overlay svg { width: 100%; height: 100%; }
+  #samplechip { position: absolute; right: 12px; top: 12px; background: rgba(27,42,94,.85); color: #FBF3DF; font-size: 11px; letter-spacing: .06em; padding: 4px 8px; border-radius: 6px; }
+  .transport { display: flex; align-items: center; gap: 12px; margin: 12px 0 8px; }
+  #playbtn { font-size: 17px; padding: 10px 26px; border: none; border-radius: 8px; background: #1B2A5E; color: #fff; min-width: 116px; }
+  #clock { font-size: 17px; font-variant-numeric: tabular-nums; }
+  #wave { display: block; width: 100%; height: 64px; background: #fff; border: 1px solid #d8d2c4; border-radius: 8px 8px 0 0; touch-action: none; }
+  #track { position: relative; width: 100%; height: 58px; background: #ece7da; border: 1px solid #d8d2c4; border-top: none; border-radius: 0 0 8px 8px; touch-action: none; overflow: hidden; }
+  #playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #C0392B; left: 0; pointer-events: none; z-index: 5; }
+  .block { position: absolute; top: 7px; height: 44px; border-radius: 6px; border: 2px solid rgba(0,0,0,.25); color: #fff; font-size: 11px; padding: 3px 5px; overflow: hidden; cursor: grab; touch-action: none; z-index: 2; }
+  .block.sel { border-color: #C0392B; box-shadow: 0 0 0 2px #C0392B inset; z-index: 4; }
+  .block .bn { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .ruler { display: flex; justify-content: space-between; font-size: 11px; color: #6b6f7d; margin: 3px 1px 0; }
+  h2 { font-size: 15px; margin: 16px 0 6px; }
+  .hint { font-size: 13px; color: #55596b; margin: 0 0 8px; }
+  #library { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lib { width: 104px; background: #fff; border: 2px solid #d8d2c4; border-radius: 8px; padding: 6px; text-align: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .lib svg { width: 56px; height: 56px; pointer-events: none; }
+  .lib .ln { display: block; font-size: 12px; margin-top: 2px; pointer-events: none; }
+  #ghost { position: fixed; width: 64px; height: 64px; background: #fff; border: 2px solid #1B2A5E; border-radius: 8px; padding: 5px; display: none; z-index: 50; pointer-events: none; opacity: .92; }
+  #ghost svg { width: 100%; height: 100%; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  button.small { font-size: 14px; padding: 8px 14px; border-radius: 7px; border: 1px solid #1B2A5E; background: #fff; color: #1B2A5E; }
+  button.small:disabled { opacity: .4; }
+  #status { font-size: 13px; color: #55596b; }
+  #cues { list-style: none; margin: 6px 0; padding: 0; }
+  #cues li { background: #fff; border: 1px solid #d8d2c4; border-radius: 7px; padding: 8px 10px; margin-bottom: 6px; font-size: 14px; cursor: pointer; }
+  #cues li.sel { border-color: #C0392B; }
+  #cues .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  pre { background: #101C42; color: #dfe6ff; padding: 10px; border-radius: 8px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Meditation Timing Tool</h1>
+  <div class="videowrap">
+    <video id="vid" playsinline preload="auto" src="sample.mp4"></video>
+    <div id="overlay"></div>
+    <div id="samplechip">SAMPLE — PLACEHOLDER</div>
+  </div>
+  <div class="transport">
+    <button id="playbtn">Play</button>
+    <span id="clock">0:00 / 1:00</span>
+  </div>
+  <canvas id="wave"></canvas>
+  <div id="track"><div id="playhead"></div></div>
+  <div class="ruler"><span>0:00</span><span>0:15</span><span>0:30</span><span>0:45</span><span>1:00</span></div>
+
+  <h2>Line drawings</h2>
+  <p class="hint">Drag a drawing onto the track under the waveform — or tap one to place it where the video is paused. Drag a block to move it; drag its edges to stretch or shrink how long it stays on screen.</p>
+  <div id="library"></div>
+  <div id="ghost"></div>
+
+  <div class="row">
+    <button class="small" id="removebtn" disabled>Remove selected block</button>
+    <span id="status"></span>
+  </div>
+
+  <h2>Cues</h2>
+  <ul id="cues"></ul>
+  <div class="row">
+    <button class="small" id="copybtn">Copy cue data (JSON)</button>
+    <span id="copystatus"></span>
+  </div>
+  <pre id="json"></pre>
+</div>
+<script>
+"use strict";
+var DRAWINGS = [
+  { id: "energy-small", name: "Energy Ball Small", color: "#7DB3E8",
+    svg: '<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><circle cx="50" cy="50" r="15"/><path d="M50 18v8M50 74v8M18 50h8M74 50h8M27 27l6 6M67 67l6 6M73 27l-6 6M33 67l-6 6"/></svg>' },
+  { id: "energy-big", name: "Energy Ball Big", color: "#1B2A5E",
+    svg: '<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><circle cx="50" cy="50" r="27"/><path d="M50 6v8M50 86v8M6 50h8M86 50h8M19 19l6 6M75 75l6 6M81 19l-6 6M25 75l-6 6"/></svg>' },
+  { id: "hands-together", name: "Hands Together", color: "#C9962E",
+    svg: '<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M38 82 C22 62 24 34 40 20 C46 34 47 52 46 82 Z"/><path d="M62 82 C78 62 76 34 60 20 C54 34 53 52 54 82 Z"/></svg>' },
+  { id: "hands-apart", name: "Hands Apart", color: "#5B8C5A",
+    svg: '<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M26 82 C12 64 13 40 26 26 C31 38 32 54 31 82 Z"/><path d="M74 82 C88 64 87 40 74 26 C69 38 68 54 69 82 Z"/><path d="M40 50h20M46 44l-6 6 6 6M54 44l6 6-6 6"/></svg>' },
+  { id: "mountain", name: "Mountain Pose", color: "#8E6BBF",
+    svg: '<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><circle cx="50" cy="14" r="7"/><path d="M50 21 L50 30 M50 30 L26 12 M50 30 L74 12 M50 30 L42 84 M50 30 L58 84"/></svg>' }
+];
+var PEAKDATA = {"duration": 59.975, "peaks": [0.001, 0.002, 0.164, 0.451, 0.403, 0.542, 0.514, 0.418, 0.323, 0.395, 0.303, 0.22, 0.488, 0.438, 0.596, 0.638, 0.465, 0.473, 0.322, 0.461, 0.519, 0.392, 0.467, 0.408, 0.31, 0.374, 0.546, 0.486, 0.454, 0.439, 0.455, 0.419, 0.45, 0.42, 0.001, 0.002, 0.502, 0.438, 0.38, 0.555, 0.583, 0.163, 0.396, 0.625, 0.582, 0.445, 0.438, 0.069, 0.476, 0.45, 0.459, 0.428, 0.407, 0.402, 0.413, 0.15, 0.038, 0.286, 0.451, 0.083, 0.399, 0.508, 0.407, 0.471, 0.389, 0.432, 0.461, 0.144, 0.601, 0.401, 0.198, 0.48, 0.478, 0.347, 0.481, 0.495, 0.513, 0.457, 0.039, 0.049, 0.419, 0.479, 0.473, 0.394, 0.449, 0.451, 0.533, 0.533, 0.541, 0.383, 0.532, 0.538, 0.436, 0.439, 0.49, 0.253, 0.329, 0.374, 0.403, 0.227, 0.128, 0.414, 0.471, 0.422, 0.393, 0.405, 0.45, 0.33, 0.437, 0.422, 0.421, 0.351, 0.341, 0.143, 0.004, 0.402, 0.435, 0.452, 0.448, 0.13, 0.268, 0.474, 0.389, 0.152, 0.447, 0.444, 0.441, 0.055, 0.001, 0.223, 0.45, 0.214, 0.426, 0.505, 0.445, 0.462, 0.304, 0.438, 0.455, 0.454, 0.107, 0.481, 0.501, 0.038, 0.375, 0.122, 0.426, 0.478, 0.313, 0.285, 0.38, 0.393, 0.004, 0.476, 0.471, 0.467, 0.31, 0.417, 0.454, 0.461, 0.476, 0.479, 0.476, 0.522, 0.44, 0.477, 0.421, 0.418, 0.046, 0.441, 0.451, 0.116, 0.167, 0.451, 0.45, 0.326, 0.241, 0.381, 0.413, 0.462, 0.474, 0.349, 0.259, 0.02, 0.001, 0.354, 0.47, 0.381, 0.399, 0.447, 0.392, 0.07, 0.495, 0.473, 0.455, 0.46, 0.459, 0.467, 0.382, 0.371, 0.391, 0.415, 0.225, 0.443, 0.28, 0.108, 0.008, 0.322, 0.448, 0.427, 0.508, 0.41, 0.419, 0.338, 0.335, 0.121, 0.003, 0.261, 0.478, 0.346, 0.444, 0.467, 0.489, 0.248, 0.596, 0.564, 0.423, 0.127, 0.021, 0.4, 0.387, 0.425, 0.414, 0.331, 0.022, 0.452, 0.439, 0.384, 0.322, 0.418, 0.372, 0.107, 0.454, 0.416, 0.358, 0.498, 0.404, 0.432, 0.476, 0.395, 0.341, 0.48, 0.439, 0.038, 0.448, 0.546, 0.509, 0.493, 0.514, 0.044, 0.002, 0.483, 0.442, 0.43, 0.405, 0.349, 0.31, 0.004, 0.07, 0.427, 0.43, 0.393, 0.5, 0.487, 0.283, 0.026, 0.454, 0.54, 0.501, 0.31, 0.405, 0.054, 0.41, 0.495, 0.316, 0.284, 0.414, 0.406, 0.007, 0.43, 0.491, 0.465, 0.486, 0.428, 0.453, 0.076, 0.378, 0.397, 0.406, 0.393, 0.01, 0.398, 0.338, 0.276, 0.527, 0.539, 0.422, 0.143, 0.15, 0.464, 0.473, 0.463, 0.547, 0.415, 0.357, 0.004, 0.42, 0.429, 0.34, 0.375, 0.456, 0.44, 0.282, 0.234, 0.455, 0.41, 0.487, 0.374, 0.299, 0.47, 0.467, 0.369, 0.452, 0.431, 0.47, 0.349, 0.352, 0.339, 0.132, 0.003, 0.407, 0.44, 0.138, 0.269, 0.317, 0.426, 0.265, 0.36, 0.49, 0.438, 0.399, 0.378, 0.016, 0.371, 0.435, 0.211, 0.44, 0.475, 0.31, 0.481, 0.48, 0.48, 0.434, 0.458, 0.434, 0.453, 0.432, 0.002, 0.005, 0.452, 0.477, 0.48, 0.359, 0.436, 0.474, 0.313, 0.393, 0.488, 0.517, 0.309, 0.447, 0.455, 0.367, 0.448, 0.44, 0.413, 0.403, 0.073, 0.014, 0.002, 0.001, 0.001, 0.044, 0.667, 0.382, 0.556, 0.552, 0.416, 0.649, 0.657, 0.414, 0.465, 0.114, 0.475, 0.521, 0.495, 0.516, 0.409, 0.406, 0.242, 0.085, 0.428, 0.535, 0.332, 0.177, 0.456, 0.408, 0.477, 0.444, 0.373, 0.337, 0.419, 0.366, 0.14, 0.001, 0.09, 0.48, 0.409, 0.394, 0.446, 0.417, 0.42, 0.402, 0.413, 0.108, 0.339, 0.452, 0.507, 0.458, 0.105, 0.373, 0.43, 0.46, 0.484, 0.48, 0.465, 0.399, 0.457, 0.441, 0.358, 0.477, 0.539, 0.475, 0.273, 0.08, 0.384, 0.449, 0.023, 0.495, 0.481, 0.42, 0.43, 0.428, 0.455, 0.475, 0.395, 0.119, 0.004, 0.382, 0.501, 0.424, 0.44, 0.45, 0.435, 0.359, 0.464, 0.466, 0.464, 0.494, 0.161, 0.029, 0.463, 0.456, 0.442, 0.505, 0.491, 0.463, 0.436, 0.373, 0.342, 0.108, 0.004, 0.268, 0.471, 0.458, 0.373, 0.382, 0.423, 0.411, 0.449, 0.447, 0.145, 0.345, 0.471, 0.384, 0.486, 0.444, 0.124, 0.024, 0.444, 0.591, 0.574, 0.459, 0.447, 0.456, 0.417, 0.418, 0.013, 0.002, 0.004, 0.124, 0.446, 0.428, 0.466, 0.469, 0.415, 0.491, 0.343, 0.492, 0.511, 0.523, 0.485, 0.508, 0.461, 0.458, 0.437, 0.385, 0.443, 0.536, 0.424, 0.416, 0.499, 0.5, 0.337, 0.407, 0.262, 0.134, 0.233, 0.426, 0.382, 0.113, 0.27, 0.518, 0.449, 0.38, 0.457, 0.537, 0.5, 0.561, 0.075, 0.516, 0.478, 0.424, 0.23, 0.045, 0.314, 0.368, 0.363, 0.255, 0.005, 0.121, 0.473, 0.451, 0.453, 0.451, 0.541, 0.544, 0.369, 0.42, 0.414, 0.499, 0.424, 0.038, 0.516, 0.475, 0.566, 0.487, 0.014, 0.259, 0.314, 0.451, 0.392, 0.095, 0.319, 0.354, 0.344, 0.077, 0.002, 0.431, 0.462, 0.447, 0.409, 0.384, 0.409, 0.321, 0.088, 0.234, 0.455, 0.421, 0.424, 0.405, 0.003, 0.456, 0.391, 0.483, 0.445, 0.153, 0.073, 0.376, 0.469, 0.402, 0.43, 0.301, 0.121, 0.445, 0.374, 0.396, 0.353, 0.439, 0.387, 0.057, 0.438, 0.444, 0.208, 0.562, 0.564, 0.466, 0.368, 0.406, 0.461, 0.464, 0.475, 0.376, 0.328, 0.083, 0.002, 0.4, 0.419, 0.319, 0.225, 0.405, 0.459, 0.392, 0.02, 0.195, 0.481, 0.412, 0.44, 0.472, 0.465, 0.511, 0.478, 0.472, 0.497, 0.094, 0.418, 0.416, 0.389, 0.45, 0.457, 0.378, 0.506, 0.139, 0.362, 0.522, 0.423, 0.478, 0.413, 0.396, 0.096, 0.402, 0.465, 0.464, 0.284, 0.451, 0.45, 0.381, 0.348, 0.281, 0.002, 0.001, 0.398, 0.473, 0.402, 0.417, 0.502, 0.397, 0.429, 0.471, 0.463, 0.463, 0.388, 0.096, 0.294, 0.029, 0.488, 0.508, 0.058, 0.373, 0.395, 0.408, 0.469, 0.133, 0.086, 0.426, 0.432, 0.419, 0.388, 0.142, 0.001]};
+var DURATION = PEAKDATA.duration;
+var PEAKS = PEAKDATA.peaks;
+var vid = document.getElementById("vid");
+var playbtn = document.getElementById("playbtn");
+var clockEl = document.getElementById("clock");
+var wave = document.getElementById("wave");
+var track = document.getElementById("track");
+var playhead = document.getElementById("playhead");
+var overlay = document.getElementById("overlay");
+var removebtn = document.getElementById("removebtn");
+var statusEl = document.getElementById("status");
+var cuesEl = document.getElementById("cues");
+var jsonEl = document.getElementById("json");
+var ghost = document.getElementById("ghost");
+var blocks = [];
+var selectedId = null;
+var nextId = 1;
+
+function drawingById(id) { for (var i = 0; i < DRAWINGS.length; i++) if (DRAWINGS[i].id === id) return DRAWINGS[i]; return DRAWINGS[0]; }
+function fmt(t) { var m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
+function fmt1(t) { var m = Math.floor(t / 60), s = t - m * 60; return m + ":" + (s < 10 ? "0" : "") + s.toFixed(1); }
+function snap(t) { return Math.round(t * 10) / 10; }
+function clampBlock(b) {
+  b.start = Math.max(0, Math.min(b.start, DURATION - 1));
+  b.end = Math.max(b.start + 1, Math.min(b.end, DURATION));
+}
+
+function drawWave() {
+  var dpr = window.devicePixelRatio || 1;
+  var w = wave.clientWidth, h = wave.clientHeight;
+  if (wave.width !== Math.round(w * dpr)) { wave.width = Math.round(w * dpr); wave.height = Math.round(h * dpr); }
+  var ctx = wave.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  var t = vid.currentTime || 0;
+  var n = PEAKS.length;
+  var bw = w / n;
+  for (var i = 0; i < n; i++) {
+    var pt = (i / n) * DURATION;
+    var amp = Math.max(0.04, PEAKS[i]) * (h - 10);
+    ctx.fillStyle = pt <= t ? "#1B2A5E" : "#b9c4dd";
+    ctx.fillRect(i * bw, (h - amp) / 2, Math.max(1, bw - 0.4), amp);
+  }
+  ctx.fillStyle = "#C0392B";
+  ctx.fillRect((t / DURATION) * w - 1, 0, 2, h);
+}
+
+function renderBlocks() {
+  var olds = track.querySelectorAll(".block");
+  for (var i = 0; i < olds.length; i++) olds[i].remove();
+  blocks.forEach(function (b) {
+    var d = drawingById(b.drawing);
+    var el = document.createElement("div");
+    el.className = "block" + (b.id === selectedId ? " sel" : "");
+    el.style.left = (b.start / DURATION * 100) + "%";
+    el.style.width = ((b.end - b.start) / DURATION * 100) + "%";
+    el.style.background = d.color;
+    el.dataset.id = b.id;
+    el.innerHTML = '<span class="bn">' + d.name + "</span>";
+    track.appendChild(el);
+  });
+  playhead.style.left = ((vid.currentTime || 0) / DURATION * 100) + "%";
+}
+
+function renderCues() {
+  var sorted = blocks.slice().sort(function (a, b) { return a.start - b.start; });
+  cuesEl.innerHTML = "";
+  sorted.forEach(function (b) {
+    var d = drawingById(b.drawing);
+    var li = document.createElement("li");
+    if (b.id === selectedId) li.className = "sel";
+    li.innerHTML = '<span class="dot" style="background:' + d.color + '"></span>' + d.name + " — " + fmt1(b.start) + " to " + fmt1(b.end);
+    li.addEventListener("click", function () { selectBlock(b.id); });
+    cuesEl.appendChild(li);
+  });
+  if (!sorted.length) cuesEl.innerHTML = "<li>No blocks yet — drag a drawing onto the track.</li>";
+  var data = sorted.map(function (b) { return { drawing: drawingById(b.drawing).name, start: snap(b.start), end: snap(b.end) }; });
+  jsonEl.textContent = JSON.stringify(data, null, 2);
+  removebtn.disabled = selectedId === null;
+}
+
+function renderAll() { renderBlocks(); renderCues(); }
+
+function selectBlock(id) {
+  selectedId = id;
+  renderAll();
+  var b = null;
+  blocks.forEach(function (x) { if (x.id === id) b = x; });
+  statusEl.textContent = b ? drawingById(b.drawing).name + ": " + fmt1(b.start) + " to " + fmt1(b.end) + ". Drag it, or drag its edges." : "";
+}
+
+function addBlock(drawingId, start) {
+  var b = { id: nextId++, drawing: drawingId, start: snap(start), end: snap(start + 5) };
+  clampBlock(b);
+  blocks.push(b);
+  selectBlock(b.id);
+  return b;
+}
+
+var library = document.getElementById("library");
+DRAWINGS.forEach(function (d) {
+  var el = document.createElement("div");
+  el.className = "lib";
+  el.dataset.drawing = d.id;
+  el.innerHTML = d.svg + '<span class="ln">' + d.name + "</span>";
+  library.appendChild(el);
+});
+
+var lastShownTime = -1;
+function updateVisuals() {
+  var t = vid.currentTime || 0;
+  if (Math.abs(t - lastShownTime) < 0.03 && lastShownTime >= 0) return;
+  lastShownTime = t;
+  clockEl.textContent = fmt(t) + " / " + fmt(DURATION);
+  drawWave();
+  playhead.style.left = (t / DURATION * 100) + "%";
+  var active = null;
+  blocks.forEach(function (b) { if (t >= b.start && t < b.end) active = b; });
+  if (active) {
+    overlay.innerHTML = drawingById(active.drawing).svg;
+    overlay.style.display = "block";
+  } else {
+    overlay.style.display = "none";
+  }
+}
+function tick() {
+  requestAnimationFrame(tick);
+  try { updateVisuals(); } catch (e) { /* one bad frame never stops the clock */ }
+}
+requestAnimationFrame(tick);
+vid.addEventListener("timeupdate", function () { try { updateVisuals(); } catch (e) {} });
+vid.addEventListener("loadedmetadata", function () {
+  if (isFinite(vid.duration) && vid.duration > 0) { DURATION = vid.duration; renderAll(); updateVisuals(); }
+});
+vid.addEventListener("play", function () { playbtn.textContent = "Pause"; });
+vid.addEventListener("pause", function () { playbtn.textContent = "Play"; });
+vid.addEventListener("ended", function () { playbtn.textContent = "Play"; });
+playbtn.addEventListener("click", function () {
+  if (vid.paused || vid.ended) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+  else vid.pause();
+});
+window.addEventListener("resize", function () { drawWave(); });
+
+var scrubbing = false;
+function seekEvent(e) {
+  var r = wave.getBoundingClientRect();
+  var t = ((e.clientX - r.left) / r.width) * DURATION;
+  vid.currentTime = Math.max(0, Math.min(DURATION - 0.05, t));
+  lastShownTime = -1; updateVisuals();
+}
+wave.addEventListener("pointerdown", function (e) { scrubbing = true; wave.setPointerCapture(e.pointerId); seekEvent(e); });
+wave.addEventListener("pointermove", function (e) { if (scrubbing) seekEvent(e); });
+wave.addEventListener("pointerup", function () { scrubbing = false; });
+wave.addEventListener("pointercancel", function () { scrubbing = false; });
+
+function timeFromClientX(x) {
+  var r = track.getBoundingClientRect();
+  return Math.max(0, Math.min(DURATION, ((x - r.left) / r.width) * DURATION));
+}
+var libDrag = null;
+library.addEventListener("pointerdown", function (e) {
+  var item = e.target.closest(".lib");
+  if (!item) return;
+  libDrag = { drawing: item.dataset.drawing, x0: e.clientX, y0: e.clientY, active: false };
+  e.preventDefault();
+});
+window.addEventListener("pointermove", function (e) {
+  if (!libDrag) return;
+  if (!libDrag.active && Math.hypot(e.clientX - libDrag.x0, e.clientY - libDrag.y0) > 9) {
+    libDrag.active = true;
+    ghost.innerHTML = drawingById(libDrag.drawing).svg;
+    ghost.style.display = "block";
+  }
+  if (libDrag.active) { ghost.style.left = (e.clientX - 32) + "px"; ghost.style.top = (e.clientY - 32) + "px"; }
+});
+window.addEventListener("pointerup", function (e) {
+  if (!libDrag) return;
+  var r = track.getBoundingClientRect();
+  if (libDrag.active && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 30 && e.clientY <= r.bottom + 30) {
+    addBlock(libDrag.drawing, timeFromClientX(e.clientX));
+  } else if (!libDrag.active) {
+    addBlock(libDrag.drawing, vid.currentTime || 0);
+  }
+  ghost.style.display = "none";
+  libDrag = null;
+});
+window.addEventListener("pointercancel", function () { ghost.style.display = "none"; libDrag = null; });
+
+var blockDrag = null;
+track.addEventListener("pointerdown", function (e) {
+  var el = e.target.closest(".block");
+  if (!el) return;
+  var id = parseInt(el.dataset.id, 10);
+  var b = null;
+  blocks.forEach(function (x) { if (x.id === id) b = x; });
+  if (!b) return;
+  selectBlock(id);
+  var rect = el.getBoundingClientRect();
+  var off = e.clientX - rect.left;
+  var mode = "move";
+  if (off <= 14) mode = "left";
+  else if (off >= rect.width - 14) mode = "right";
+  blockDrag = { block: b, mode: mode, dx: timeFromClientX(e.clientX) - b.start };
+  el.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+track.addEventListener("pointermove", function (e) {
+  if (!blockDrag) return;
+  var b = blockDrag.block, t = timeFromClientX(e.clientX);
+  if (blockDrag.mode === "move") { var len = b.end - b.start; b.start = snap(t - blockDrag.dx); b.end = b.start + len; }
+  else if (blockDrag.mode === "left") { b.start = snap(Math.min(t, b.end - 1)); }
+  else { b.end = snap(Math.max(t, b.start + 1)); }
+  clampBlock(b);
+  renderBlocks();
+  statusEl.textContent = drawingById(b.drawing).name + ": " + fmt1(b.start) + " to " + fmt1(b.end);
+});
+function endBlockDrag() { if (blockDrag) { blockDrag = null; renderCues(); } }
+track.addEventListener("pointerup", endBlockDrag);
+track.addEventListener("pointercancel", endBlockDrag);
+
+removebtn.addEventListener("click", function () {
+  if (selectedId === null) return;
+  blocks = blocks.filter(function (b) { return b.id !== selectedId; });
+  selectedId = null;
+  statusEl.textContent = "";
+  renderAll();
+});
+document.getElementById("copybtn").addEventListener("click", function () {
+  var text = jsonEl.textContent;
+  var cs = document.getElementById("copystatus");
+  function done(ok) { cs.textContent = ok ? "Copied." : "Copy failed — press and hold the text below to copy it."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+  } else { done(false); }
+});
+
+addBlock("energy-small", 8);
+addBlock("mountain", 30);
+selectedId = null;
+renderAll();
+updateVisuals();
+</script>
+</body>
+</html>
